@@ -175,10 +175,28 @@ a {
 
 .hero {
     background:
-        radial-gradient(circle at 85% 20%, rgba(56,165,27,0.12), transparent 30%),
-        linear-gradient(120deg, #f5faef, #ffffff);
+        radial-gradient(circle at 85% 20%, rgba(56,165,27,0.20), transparent 35%),
+        linear-gradient(120deg, #050505, #111111);
+    color: #ffffff;
     padding: 75px 0;
     overflow: hidden;
+}
+
+.hero-text h1 {
+    color: #ffffff;
+}
+
+.hero-text p {
+    color: #cccccc;
+}
+
+.hero .eyebrow {
+    color: #38a51b;
+}
+
+.hero .btn-outline {
+    color: #ffffff;
+    border-color: #38a51b;
 }
 
 .hero-content {

@@ -1,7 +1,7 @@
 
-/* =====================================
+/* ========================================
    JOTTA PUPPETS - ESTILO PRINCIPAL
-   ===================================== */
+======================================== */
 
 :root {
     --verde: #38a51b;
@@ -10,6 +10,10 @@
     --preto: #050505;
     --branco: #ffffff;
     --cinza: #eeeeee;
+    --cinza-texto: #666666;
+    --fundo: #f8faf7;
+    --sombra: 0 12px 35px rgba(0, 0, 0, 0.08);
+    --radius: 18px;
 }
 
 * {
@@ -20,18 +24,14 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: var(--preto);
-    color: var(--branco);
-    overflow-x: hidden;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
+    color: var(--preto);
+    background: var(--branco);
+    line-height: 1.6;
 }
 
 img {
@@ -39,123 +39,599 @@ img {
     display: block;
 }
 
-button {
-    cursor: pointer;
-    font-family: inherit;
+a {
+    text-decoration: none;
+    color: inherit;
 }
-
-/* CONTAINER */
 
 .container {
-    width: 90%;
-    max-width: 1400px;
-    margin: auto;
+    width: min(1160px, 90%);
+    margin: 0 auto;
 }
 
-/* CABEÇALHO */
+.section {
+    padding: 90px 0;
+}
 
-header {
-    width: 100%;
-    background: #000;
+.eyebrow {
+    display: inline-block;
+    color: var(--verde);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+.header {
+    background: var(--branco);
     position: sticky;
     top: 0;
     z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
 }
 
-.navbar {
-    min-height: 65px;
+.header-content {
+    min-height: 85px;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 40px;
-    padding: 15px 5%;
+    justify-content: space-between;
+    gap: 30px;
 }
 
-.navbar a {
-    font-size: 17px;
-    transition: color 0.3s;
+.logo img {
+    width: 175px;
+    max-height: 70px;
+    object-fit: contain;
 }
 
-.navbar a:hover {
-    color: var(--verde);
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
 }
 
-/* SEÇÕES */
-
-section {
-    width: 100%;
-    padding: 80px 5%;
-}
-
-.section-title {
-    color: var(--verde);
-    font-size: clamp(30px, 4vw, 52px);
-    text-align: center;
-    margin-bottom: 55px;
-    font-weight: 400;
-}
-
-/* BOTÕES */
-
-.btn {
-    display: inline-block;
-    background: var(--verde);
-    color: var(--branco);
-    padding: 16px 35px;
-    border-radius: 50px;
-    font-size: 20px;
+.nav a {
+    font-size: 14px;
+    font-weight: 700;
     transition: 0.3s;
 }
 
-.btn:hover {
+.nav a:hover {
+    color: var(--verde);
+}
+
+.nav .nav-button {
+    background: var(--verde);
+    color: var(--branco);
+    padding: 12px 24px;
+    border-radius: 30px;
+}
+
+.nav .nav-button:hover {
     background: var(--verde-escuro);
-    transform: scale(1.04);
+    color: var(--branco);
 }
 
-/* RODAPÉ */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--verde-escuro);
+}
 
-footer {
-    background: linear-gradient(
-        to bottom,
-        #092a08,
-        #278d1c
-    );
+/* ========================================
+   BOTÕES
+======================================== */
+
+.btn {
+    display: inline-block;
+    padding: 14px 26px;
+    border-radius: 35px;
+    font-size: 14px;
+    font-weight: 800;
+    transition: 0.3s;
     text-align: center;
-    padding: 60px 20px;
-    color: white;
 }
 
-footer p {
-    margin-top: 25px;
+.btn-primary {
+    background: var(--verde);
+    color: var(--branco);
+}
+
+.btn-primary:hover {
+    background: var(--verde-escuro);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 2px solid var(--verde);
+    color: var(--verde-escuro);
+}
+
+.btn-outline:hover {
+    background: var(--verde);
+    color: var(--branco);
+}
+
+.btn-light {
+    background: var(--amarelo);
+    color: var(--preto);
+}
+
+.btn-light:hover {
+    background: var(--branco);
+    transform: translateY(-3px);
+}
+
+/* ========================================
+   HERO - APRESENTAÇÃO
+======================================== */
+
+.hero {
+    background:
+        radial-gradient(circle at 85% 20%, rgba(56,165,27,0.12), transparent 30%),
+        linear-gradient(120deg, #f5faef, #ffffff);
+    padding: 75px 0;
+    overflow: hidden;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.hero-text h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.08;
+    font-weight: 900;
+    margin-bottom: 25px;
+    letter-spacing: -2px;
+}
+
+.hero-text p {
+    font-size: 17px;
+    color: var(--cinza-texto);
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+}
+
+/* ========================================
+   SOBRE
+======================================== */
+
+.about {
+    background: var(--branco);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.about-image {
+    background: #eff7eb;
+    border-radius: 30px;
+    overflow: hidden;
+    min-height: 380px;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+}
+
+.about-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: contain;
+    object-position: bottom;
+}
+
+.about-text h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.about-text p {
+    color: var(--cinza-texto);
+    margin-bottom: 18px;
     font-size: 16px;
 }
 
-/* RESPONSIVIDADE */
+.about-text .btn {
+    margin-top: 15px;
+}
 
-@media (max-width: 768px) {
+/* ========================================
+   TÍTULOS DAS SEÇÕES
+======================================== */
 
-    .navbar {
-        justify-content: center;
-        gap: 20px;
-        flex-wrap: wrap;
+.section-heading {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 50px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.section-heading p {
+    color: var(--cinza-texto);
+    font-size: 16px;
+}
+
+/* ========================================
+   BONECOS
+======================================== */
+
+.puppets {
+    background: var(--fundo);
+}
+
+.puppet-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.puppet-card {
+    background: var(--branco);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--sombra);
+    transition: 0.3s;
+}
+
+.puppet-card:hover {
+    transform: translateY(-8px);
+}
+
+.puppet-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.puppet-card h3 {
+    font-size: 17px;
+    color: var(--verde-escuro);
+}
+
+/* ========================================
+   E-BOOKS
+======================================== */
+
+.ebooks {
+    background: var(--branco);
+}
+
+.ebook-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    gap: 22px;
+}
+
+.ebook-card {
+    transition: 0.3s;
+}
+
+.ebook-card:hover {
+    transform: translateY(-8px);
+}
+
+.ebook-card img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+}
+
+/* ========================================
+   DEPOIMENTOS
+======================================== */
+
+.testimonials {
+    background: var(--fundo);
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.testimonial-grid img {
+    width: 100%;
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+    transition: 0.3s;
+}
+
+.testimonial-grid img:hover {
+    transform: translateY(-5px);
+}
+
+/* ========================================
+   CONTATO
+======================================== */
+
+.contact {
+    background:
+        radial-gradient(circle at 80% 20%, rgba(255,204,0,0.15), transparent 25%),
+        linear-gradient(120deg, var(--verde-escuro), #08752a);
+    color: var(--branco);
+    text-align: center;
+}
+
+.contact-content {
+    max-width: 750px;
+}
+
+.contact .eyebrow {
+    color: var(--amarelo);
+}
+
+.contact h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.contact p {
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 30px;
+    font-size: 17px;
+}
+
+/* ========================================
+   RODAPÉ
+======================================== */
+
+.footer {
+    background: var(--preto);
+    color: var(--branco);
+    padding: 45px 0;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-logo {
+    width: 155px;
+    max-height: 75px;
+    object-fit: contain;
+    margin-bottom: 8px;
+}
+
+.footer p {
+    color: #cccccc;
+}
+
+.footer span,
+.footer small {
+    color: #999999;
+    font-size: 13px;
+}
+
+/* ========================================
+   RESPONSIVIDADE - TABLETS
+======================================== */
+
+@media (max-width: 900px) {
+
+    .nav {
+        gap: 15px;
     }
 
-    .navbar a {
-        font-size: 14px;
+    .nav a {
+        font-size: 12px;
     }
 
-    section {
-        padding: 55px 5%;
+    .puppet-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .section-title {
-        margin-bottom: 35px;
+    .ebook-grid {
+        grid-template-columns: repeat(3, 1fr);
     }
 
-    .btn {
-        font-size: 16px;
-        padding: 13px 25px;
+    .testimonial-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-content {
+        gap: 35px;
     }
 
 }
 
+/* ========================================
+   RESPONSIVIDADE - CELULARES
+======================================== */
+
+@media (max-width: 650px) {
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .header-content {
+        min-height: 72px;
+    }
+
+    .logo img {
+        width: 145px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        padding: 25px 5%;
+        background: var(--branco);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    .nav.active {
+        display: flex;
+    }
+
+    .nav a {
+        font-size: 15px;
+        text-align: center;
+    }
+
+    .hero {
+        padding: 55px 0;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 40px;
+        letter-spacing: -1px;
+    }
+
+    .hero-text p {
+        font-size: 15px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image img {
+        max-height: 320px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-image {
+        min-height: 300px;
+    }
+
+    .about-image img {
+        height: 330px;
+    }
+
+    .about-text {
+        text-align: center;
+    }
+
+    .puppet-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .puppet-card {
+        padding: 12px;
+    }
+
+    .puppet-card img {
+        height: 190px;
+    }
+
+    .puppet-card h3 {
+        font-size: 14px;
+    }
+
+    .ebook-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+        margin: 0 auto;
+        gap: 25px;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+        font-size: 31px;
+    }
+
+    .contact h2 {
+        font-size: 34px;
+    }
+
+}
+
+/* ========================================
+   CELULARES PEQUENOS
+======================================== */
+
+@media (max-width: 380px) {
+
+    .hero-text h1 {
+        font-size: 34px;
+    }
+
+    .puppet-card img {
+        height: 155px;
+    }
+
+    .btn {
+        padding: 12px 19px;
+        font-size: 13px;
+    }
+
+}

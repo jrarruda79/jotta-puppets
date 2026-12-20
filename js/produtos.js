@@ -59,6 +59,36 @@ const puppets = [
         price: "Sob consulta",
         featured: true,
         available: true
+    },
+
+    {
+        id: 6,
+        name: "Fantoche Menina",
+        description: "Personagem artesanal com acabamento personalizado.",
+        image: "assets/produtos/puppet-01.jpg",
+        price: "Sob consulta",
+        featured: true,
+        available: true
+    },
+
+    {
+        id: 7,
+        name: "Fantoche Monstro",
+        description: "Personagem artesanal com acabamento personalizado.",
+        image: "assets/produtos/puppet-02.jpg",
+        price: "Sob consulta",
+        featured: true,
+        available: true
+    },
+
+    {
+        id: 8,
+        name: "Fantoche Tartaruga",
+        description: "Personagem artesanal com acabamento personalizado.",
+        image: "assets/produtos/puppet-03.jpg",
+        price: "Sob consulta",
+        featured: true,
+        available: true
     }
 
 ];
@@ -194,6 +224,8 @@ function renderTestimonials() {
 
     `).join("");
 
+    initTestimonialsCarousel();
+
 }
 
 
@@ -209,3 +241,198 @@ document.addEventListener("DOMContentLoaded", () => {
     renderTestimonials();
 
 });
+
+
+/* =========================================
+   CARROSSEL DE DEPOIMENTOS
+========================================= */
+
+function initTestimonialsCarousel() {
+
+    const viewport = document.getElementById("testimonialViewport");
+    const track = document.getElementById("testimonialsGrid");
+
+    const prev = document.getElementById("testimonialPrev");
+    const next = document.getElementById("testimonialNext");
+
+    const indicators = document.getElementById("testimonialIndicators");
+
+    if (!viewport || !track || !prev || !next || !indicators) return;
+
+    let currentIndex = 0;
+    let maxIndex = 0;
+    let autoPlay;
+
+    const cards = () => Array.from(
+        track.querySelectorAll(".testimonial-card")
+    );
+
+    function getMaxIndex() {
+
+        const items = cards();
+
+        const visible = window.innerWidth <= 768
+            ? 1
+            : window.innerWidth <= 1024
+                ? 2
+                : 3;
+
+        return Math.max(0, items.length - visible);
+
+    }
+
+    function createIndicators() {
+
+        maxIndex = getMaxIndex();
+
+        indicators.innerHTML = "";
+
+        for (let i = 0; i <= maxIndex; i++) {
+
+            const dot = document.createElement("button");
+
+            dot.className = "carousel-dot";
+            dot.setAttribute("aria-label", `Ir para depoimento ${i + 1}`);
+
+            dot.addEventListener("click", () => {
+                goTo(i);
+                restartAutoPlay();
+            });
+
+            indicators.appendChild(dot);
+
+        }
+
+        updateIndicators();
+
+    }
+
+    function updateIndicators() {
+
+        indicators.querySelectorAll(".carousel-dot")
+            .forEach((dot, index) => {
+
+                dot.classList.toggle(
+                    "active",
+                    index === currentIndex
+                );
+
+            });
+
+    }
+
+    function goTo(index) {
+
+        const items = cards();
+
+        if (!items.length) return;
+
+        currentIndex = Math.max(0, Math.min(index, maxIndex));
+
+        viewport.scrollTo({
+            left: items[currentIndex].offsetLeft - items[0].offsetLeft,
+            behavior: "smooth"
+        });
+
+        updateIndicators();
+
+    }
+
+    function nextSlide() {
+
+        if (maxIndex === 0) return;
+
+        goTo(currentIndex >= maxIndex ? 0 : currentIndex + 1);
+
+    }
+
+    function prevSlide() {
+
+        if (maxIndex === 0) return;
+
+        goTo(currentIndex <= 0 ? maxIndex : currentIndex - 1);
+
+    }
+
+    viewport.addEventListener("scroll", () => {
+
+        const items = cards();
+
+        if (!items.length) return;
+
+        let closest = 0;
+        let distance = Infinity;
+
+        items.forEach((item, index) => {
+
+            const position = Math.abs(
+                item.offsetLeft - items[0].offsetLeft - viewport.scrollLeft
+            );
+
+            if (position < distance) {
+                distance = position;
+                closest = index;
+            }
+
+        });
+
+        currentIndex = Math.min(closest, maxIndex);
+
+        updateIndicators();
+
+    }, { passive: true });
+
+    next.addEventListener("click", () => {
+        nextSlide();
+        restartAutoPlay();
+    });
+
+    prev.addEventListener("click", () => {
+        prevSlide();
+        restartAutoPlay();
+    });
+
+    function startAutoPlay() {
+
+        stopAutoPlay();
+
+        if (cards().length > 1 && maxIndex > 0) {
+            autoPlay = setInterval(nextSlide, 4000);
+        }
+
+    }
+
+    function stopAutoPlay() {
+        clearInterval(autoPlay);
+    }
+
+    function restartAutoPlay() {
+        startAutoPlay();
+    }
+
+    viewport.addEventListener("mouseenter", stopAutoPlay);
+    viewport.addEventListener("mouseleave", startAutoPlay);
+
+    viewport.addEventListener("touchstart", stopAutoPlay, {
+        passive: true
+    });
+
+    viewport.addEventListener("touchend", startAutoPlay, {
+        passive: true
+    });
+
+    window.addEventListener("resize", () => {
+
+        const previousIndex = currentIndex;
+
+        createIndicators();
+
+        goTo(Math.min(previousIndex, maxIndex));
+
+    });
+
+    createIndicators();
+    startAutoPlay();
+
+}
+

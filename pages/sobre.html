@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>O Ateliê | Jotta Puppets</title>
+
+    <meta name="description"
+        content="Conheça a história de Júnior Arruda e a trajetória da Jotta Puppets na criação de fantoches e personagens artesanais.">
+
+    <link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .sobre-page {
+            background: #101010;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .sobre-hero {
+            padding: 100px 20px 80px;
+            text-align: center;
+            background: linear-gradient(135deg, #101010, #181818);
+        }
+
+        .sobre-container {
+            width: min(1100px, 92%);
+            margin: auto;
+        }
+
+        .sobre-label {
+            color: #FFD600;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .sobre-hero h1 {
+            font-size: clamp(36px, 6vw, 64px);
+            line-height: 1.15;
+            margin: 18px 0;
+        }
+
+        .sobre-hero h1 span,
+        .sobre-section h2 span {
+            color: #168B24;
+        }
+
+        .sobre-hero p {
+            color: #ccc;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .sobre-section {
+            padding: 85px 20px;
+        }
+
+        .sobre-section:nth-child(even) {
+            background: #181818;
+        }
+
+        .sobre-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .sobre-text h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            line-height: 1.25;
+            margin: 12px 0 25px;
+        }
+
+        .sobre-text p {
+            color: #ccc;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        .sobre-text strong {
+            color: #fff;
+        }
+
+        .sobre-image {
+            min-height: 390px;
+            background: #242424;
+            border: 1px solid #333;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px;
+            overflow: hidden;
+        }
+
+        .sobre-image span {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .sobre-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .sobre-reverse .sobre-image {
+            order: 2;
+        }
+
+        .sobre-quote {
+            padding: 85px 20px;
+            text-align: center;
+            background: #168B24;
+        }
+
+        .sobre-quote blockquote {
+            max-width: 850px;
+            margin: auto;
+            font-size: clamp(21px, 3vw, 32px);
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .sobre-quote cite {
+            display: block;
+            margin-top: 20px;
+            color: #e5e5e5;
+            font-size: 15px;
+            font-style: normal;
+        }
+
+        .sobre-final {
+            padding: 85px 20px;
+            text-align: center;
+        }
+
+        .sobre-final h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            margin-bottom: 20px;
+        }
+
+        .sobre-final p {
+            color: #ccc;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+
+        .sobre-final a {
+            display: inline-block;
+            padding: 14px 30px;
+            background: #168B24;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .sobre-final a:hover {
+            background: #FFD600;
+            color: #000;
+        }
+
+        .sobre-footer {
+            background: #000;
+            padding: 35px 20px;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+
+        .sobre-footer img {
+            width: 150px;
+            max-width: 70%;
+            margin-bottom: 15px;
+        }
+
+        .sobre-footer p,
+        .sobre-footer span {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .sobre-hero {
+                padding: 70px 20px 55px;
+            }
+
+            .sobre-section {
+                padding: 60px 20px;
+            }
+
+            .sobre-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .sobre-reverse .sobre-image {
+                order: 0;
+            }
+
+            .sobre-image {
+                min-height: 280px;
+            }
+
+            .sobre-text h2 {
+                margin-bottom: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body class="sobre-page">
+
+    <!-- CABEÇALHO -->
+
+    <header class="loja-header">
+
+        <a href="../index.html">
+            <img src="../assets/logo/logo.png"
+                 alt="Jotta Puppets"
+                 class="loja-logo">
+        </a>
+
+        <nav class="loja-nav">
+            <a href="../index.html">Início</a>
+            <a href="https://www.instagram.com/jottapuppets/"
+               target="_blank"
+               rel="noopener noreferrer">Instagram</a>
+            <a href="loja.html">Loja</a>
+            <a href="sobre.html" class="active">O Ateliê</a>
+            <a href="contato.html">Contato</a>
+        </nav>
+
+        <a href="contato.html" class="loja-header-btn">
+            Faça sua encomenda
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- ABERTURA -->
+
+        <section class="sobre-hero">
+
+            <span class="sobre-label">CONHEÇA NOSSA HISTÓRIA</span>
+
+            <h1>
+                Mais que personagens,
+                <span>uma história.</span>
+            </h1>
+
+            <p>
+                Uma trajetória que começou no campo missionário,
+                cresceu através do artesanato e continua dando vida
+                a personagens que encantam e contam histórias.
+            </p>
+
+        </section>
+
+
+        <!-- APRESENTAÇÃO PESSOAL -->
+
+        <section class="sobre-section">
+
+            <div class="sobre-container sobre-content">
+
+                <div class="sobre-text">
+
+                    <span class="sobre-label">QUEM ESTÁ POR TRÁS DA MARCA</span>
+
+                    <h2>
+                        Prazer, sou <span>Júnior Arruda.</span>
+                    </h2>
+
+                    <p>
+                        Sou o Pastor Júnior Arruda, artesão por amor
+                        e fundador da Jotta Puppets.
+                    </p>
+
+                    <p>
+                        Sou casado desde 1999 com a Missionária
+                        Josiane F. Arruda, carinhosamente conhecida
+                        como Tia Josi, psicopedagoga e professora
+                        em exercício.
+                    </p>
+
+                    <p>
+                        Juntos, temos dois filhos: Ana Júlia e João Lucas.
+                    </p>
+
+                    <p>
+                        Nossa história com os fantoches começou de
+                        uma maneira muito especial, em uma experiência
+                        que uniu família, missão e criatividade.
+                    </p>
+
+                </div>
+
+                <div class="sobre-image">
+                <img src="../assets/img/familia.png"
+                     alt="Pastor Júnior Arruda e sua família">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- O GUILDAFÁ -->
+
+        <section class="sobre-section">
+
+            <div class="sobre-container sobre-content sobre-reverse">
+
+                <div class="sobre-text">
+
+                    <span class="sobre-label">2014 — O COMEÇO DE TUDO</span>
+
+                    <h2>
+                        Onde tudo começou:
+                        <span>Guildafá.</span>
+                    </h2>
+
+                    <p>
+                        Em 2014, fomos enviados para uma frente
+                        missionária de nossa igreja no Vale do
+                        Jequitinhonha, em Minas Gerais, na cidade
+                        de Almenara.
+                    </p>
+
+                    <p>
+                        Naquele período, Tia Josi desenvolvia projetos
+                        evangelísticos com crianças e sentiu a necessidade
+                        de utilizar um fantoche para contar histórias
+                        e transmitir ensinamentos de forma lúdica.
+                    </p>
+
+                    <p>
+                        Foi então que nasceu meu primeiro personagem:
+                        <strong>Guildafá.</strong>
+                    </p>
+
+                    <p>
+                        Um velhinho ranzinza, de personalidade marcante,
+                        que acabou conquistando o coração de muitas
+                        crianças e também de adultos.
+                    </p>
+
+                    <p>
+                        Guildafá não foi apenas meu primeiro fantoche.
+                        Foi também a prova de que um personagem artesanal,
+                        quando feito com dedicação e cuidado, pode
+                        acompanhar muitas histórias. Ele resistiu a
+                        mais de seis anos de apresentações durante
+                        nossa jornada missionária.
+                    </p>
+
+                </div>
+
+                <div class="sobre-image">
+                <img src="../assets/img/guildafa.png"
+                     alt="O Guildafá">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TIA JOSI KIDS -->
+
+        <section class="sobre-section">
+
+            <div class="sobre-container sobre-content">
+
+                <div class="sobre-text">
+
+                    <span class="sobre-label">2017 — PRIMEIROS PASSOS</span>
+
+                    <h2>
+                        Nasce a <span>Tia Josi Kids.</span>
+                    </h2>
+
+                    <p>
+                        Em 2017, comecei a produzir fantoches
+                        para pronta entrega. Assim nasceu a
+                        <strong>Tia Josi Kids</strong>, dando os
+                        primeiros passos na transformação daquela
+                        experiência artesanal em um trabalho de produção.
+                    </p>
+
+                </div>
+
+                <div class="sobre-image">
+                <img src="../assets/img/tia-josi-kids.png"
+                     alt="Tia Josi Kids">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- JOTTA PUPPETS -->
+
+        <section class="sobre-section">
+
+            <div class="sobre-container sobre-content sobre-reverse">
+
+                <div class="sobre-text">
+
+                    <span class="sobre-label">2018 — UMA NOVA ETAPA</span>
+
+                    <h2>
+                        O nascimento da
+                        <span>Jotta Puppets.</span>
+                    </h2>
+
+                    <p>
+                        Em 2018, tive a oportunidade de realizar
+                        um curso presencial com o Mestre Rodrigo Araújo,
+                        da Zucco Puppets, em São Paulo.
+                    </p>
+
+                    <p>
+                        Essa experiência marcou uma nova etapa
+                        da minha trajetória. Foi nesse período que
+                        nasceu a <strong>Jotta Puppets</strong>,
+                        com foco na criação e confecção de
+                        personagens personalizados.
+                    </p>
+
+                    <p>
+                        Conheça o trabalho da
+                        <a href="https://zuccopuppets.com.br/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           style="color:#FFD600;">
+                            Zucco Puppets
+                        </a>.
+                    </p>
+
+                </div>
+
+                <div class="sobre-image">
+                <img src="../assets/img/zucco-puppets.png"
+                     alt="zucco puppets - Rodrigo Araújo">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NOSSO TRABALHO -->
+
+        <section class="sobre-section">
+
+            <div class="sobre-container">
+
+                <div class="sobre-text">
+
+                    <span class="sobre-label">NOSSA TRAJETÓRIA</span>
+
+                    <h2>
+                        Criando personagens,
+                        <span>contando histórias.</span>
+                    </h2>
+
+                    <p>
+                        Desde então, tenho me dedicado à fabricação
+                        de fantoches e bonecos, atendendo profissionais
+                        e instituições de diferentes segmentos em
+                        todo o Brasil.
+                    </p>
+
+                    <p>
+                        Entre nossos clientes estão animadores de festas,
+                        criadores de conteúdo, agências de publicidade
+                        e ministérios infantis de diversas denominações,
+                        além de outros profissionais que utilizam
+                        personagens em seus trabalhos.
+                    </p>
+
+                    <p>
+                        Cada criação carrega o cuidado artesanal,
+                        a dedicação e o compromisso de entregar
+                        um personagem que faça parte de muitas histórias.
+                    </p>
+
+                </div>
+
+                <div class="sobre-image">
+                <img src="../assets/img/puppets-1.png"
+                     alt="Nossos trabalhos">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRINCÍPIO -->
+
+        <section class="sobre-quote">
+
+            <blockquote>
+                “Ninguém pode receber coisa alguma,
+                a menos que lhe seja concedida do céu.”
+            </blockquote>
+
+            <cite>João 3:27</cite>
+
+        </section>
+
+
+        <!-- FINAL -->
+
+        <section class="sobre-final">
+
+            <div class="sobre-container">
+
+                <h2>
+                    Vamos dar vida à sua
+                    <span style="color:#168B24;">ideia?</span>
+                </h2>
+
+                <p>
+                    Seja para adquirir um personagem ou desenvolver
+                    um projeto personalizado, será um prazer fazer
+                    parte da sua história.
+                </p>
+
+                <a href="contato.html">
+                    Entre em contato
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer class="sobre-footer">
+
+        <img src="../assets/logo/logo.png" alt="Jotta Puppets">
+
+        <p>
+            Jotta Puppets — Personagens feitos à mão,
+            histórias feitas para viver.
+        </p>
+
+        <span>
+            © <span id="currentYear"></span>
+            Jotta Puppets. Todos os direitos reservados.
+        </span>
+
+    </footer>
+
+
+    <script>
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>

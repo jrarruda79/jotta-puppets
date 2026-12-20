@@ -328,3 +328,100 @@
 
 }
 
+
+/* =========================================
+   RESPONSIVIDADE DA LOJA
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .loja-header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .loja-products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .loja-header {
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .loja-logo {
+        width: 170px;
+    }
+
+    .loja-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .loja-nav a {
+        font-size: 13px;
+    }
+
+    .loja-header-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .loja-hero {
+        padding: 75px 20px;
+    }
+
+    .loja-section {
+        padding: 65px 20px;
+    }
+
+    .loja-products-grid {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+
+    .loja-product-card img {
+        height: 380px;
+    }
+
+    .loja-digital-card {
+        grid-template-columns: 1fr;
+        padding: 25px;
+        gap: 35px;
+    }
+
+    .ebook-cover {
+        min-height: 380px;
+        max-width: 350px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .loja-custom {
+        padding: 70px 20px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .loja-nav {
+        gap: 13px;
+    }
+
+    .loja-nav a {
+        font-size: 12px;
+    }
+
+    .loja-product-card img {
+        height: 320px;
+    }
+
+}
+

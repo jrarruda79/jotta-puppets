@@ -713,6 +713,138 @@ p {
 
 
 /* =========================================
+   CARROSSEL DE DEPOIMENTOS
+========================================= */
+
+.testimonial-carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.testimonial-carousel .carousel-viewport {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+}
+
+.testimonial-carousel .carousel-viewport::-webkit-scrollbar {
+    display: none;
+}
+
+.testimonials-grid {
+    display: flex;
+    gap: 25px;
+    width: 100%;
+}
+
+.testimonials-grid .testimonial-card {
+    flex: 0 0 calc((100% - 50px) / 3);
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+/* FOTOGRAFIA */
+
+.testimonial-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 4px solid var(--green);
+    display: block;
+    margin: 0 auto 22px;
+}
+
+/* CARTÕES */
+
+.testimonial-card {
+    display: flex;
+    flex-direction: column;
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    padding: 35px;
+    transition: .3s;
+}
+
+.testimonial-card:hover {
+    border-color: var(--green);
+    transform: translateY(-5px);
+}
+
+.testimonial-card p {
+    flex-grow: 1;
+    line-height: 1.9;
+}
+
+.testimonial-card h3 {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #333;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+
+    .testimonials-grid .testimonial-card {
+        flex-basis: calc((100% - 25px) / 2);
+    }
+
+}
+
+/* CELULAR */
+
+@media (max-width: 768px) {
+
+    .testimonial-carousel {
+        gap: 8px;
+    }
+
+    .testimonials-grid {
+        gap: 0;
+    }
+
+    .testimonials-grid .testimonial-card {
+        flex: 0 0 100%;
+    }
+
+    .testimonial-carousel .carousel-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 15px;
+    }
+
+    .testimonial-card {
+        padding: 25px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .testimonial-carousel {
+        gap: 5px;
+    }
+
+    .testimonial-carousel .carousel-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================================
    RODAPÉ
 ========================================= */
 
@@ -774,3 +906,378 @@ p {
 /* =========================================
    FIM
 ========================================= */
+
+
+/* =========================================
+   LOJA JOTTA PUPPETS
+========================================= */
+
+.loja-header {
+    min-height: 110px;
+    padding: 15px 5%;
+    background: #050505;
+    border-bottom: 1px solid #252525;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.loja-logo {
+    width: 210px;
+    max-height: 95px;
+    object-fit: contain;
+}
+
+.loja-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.loja-nav a {
+    color: #eee;
+    font-size: 15px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.loja-nav a:hover,
+.loja-nav a.active {
+    color: #FFD600;
+}
+
+.loja-header-btn,
+.loja-main-btn {
+    display: inline-block;
+    background: #FFD600;
+    color: #111;
+    padding: 16px 25px;
+    border-radius: 7px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* HERO */
+
+.loja-hero {
+    min-height: 440px;
+    padding: 100px 20px;
+    background:
+        radial-gradient(ellipse at center, #163d19 0%, #080808 70%);
+    text-align: center;
+}
+
+.loja-label {
+    display: inline-block;
+    color: #FFD600;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.loja-hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.loja-hero h1 span,
+.loja-section-heading h2 span,
+.loja-custom h2 span,
+.loja-final h2 span {
+    color: #35B947;
+}
+
+.loja-hero p {
+    color: #ddd;
+    font-size: 19px;
+}
+
+.loja-hero-description {
+    max-width: 650px;
+    margin: 20px auto 35px;
+    line-height: 1.8;
+    font-size: 15px !important;
+}
+
+/* SEÇÕES */
+
+.loja-section {
+    padding: 90px 5%;
+    background: #080808;
+}
+
+.loja-section-heading {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 55px;
+}
+
+.loja-section-heading h2 {
+    color: #fff;
+    font-size: clamp(30px, 4vw, 45px);
+    margin-bottom: 15px;
+}
+
+.loja-section-heading p {
+    color: #aaa;
+    line-height: 1.8;
+}
+
+/* PRODUTOS */
+
+.loja-products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.loja-product-card {
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.loja-product-card:hover {
+    transform: translateY(-6px);
+    border-color: #35B947;
+}
+
+.loja-product-card img {
+    width: 100%;
+    height: 340px;
+    padding: 12px;
+    object-fit: contain;
+    background: #000000;
+}
+
+.loja-product-info {
+    padding: 25px;
+}
+
+.loja-product-info h3 {
+    color: #fff;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.loja-product-info p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 48px;
+    margin-bottom: 22px;
+}
+
+.loja-product-info a,
+.loja-bottom-action a,
+.loja-custom a,
+.ebook-info > a,
+.loja-final a {
+    display: inline-block;
+    background: #35B947;
+    color: #fff;
+    padding: 13px 20px;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.loja-product-info a:hover,
+.loja-bottom-action a:hover,
+.loja-custom a:hover,
+.ebook-info > a:hover,
+.loja-final a:hover {
+    background: #FFD600;
+    color: #111;
+}
+
+.loja-bottom-action {
+    text-align: center;
+    margin-top: 45px;
+}
+
+/* ENCOMENDAS */
+
+.loja-custom {
+    padding: 90px 8%;
+    background: linear-gradient(110deg, #143d19, #080808);
+    text-align: center;
+}
+
+.loja-custom > div {
+    max-width: 750px;
+    margin: auto;
+}
+
+.loja-custom h2 {
+    color: #fff;
+    font-size: clamp(32px, 4vw, 48px);
+    margin-bottom: 20px;
+}
+
+.loja-custom p {
+    color: #ddd;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* PRODUTOS DIGITAIS */
+
+.loja-digital {
+    background: #101010;
+}
+
+.loja-digital-card {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    align-items: center;
+    gap: 55px;
+    background: #181818;
+    padding: 40px;
+    border: 1px solid #303030;
+    border-radius: 15px;
+}
+
+/* CAPA DO E-BOOK */
+
+.ebook-cover {
+    min-height: 430px;
+    padding: 35px 25px;
+    background: linear-gradient(150deg, #050505, #17451b);
+    border: 1px solid #477d2c;
+    box-shadow: 12px 15px 25px #0008;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #fff;
+}
+
+.ebook-cover > span {
+    color: #FFD600;
+    letter-spacing: 3px;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.ebook-cover h3 {
+    font-size: 30px;
+    line-height: 1.2;
+    color: #fff;
+}
+
+.ebook-cover p {
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.ebook-illustration {
+    font-size: 30px;
+    color: #FFD600;
+    font-weight: 900;
+}
+
+.ebook-illustration strong {
+    display: block;
+    color: #35B947;
+}
+
+.ebook-info h3 {
+    color: #fff;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.ebook-info > p {
+    color: #bbb;
+    line-height: 1.8;
+}
+
+.ebook-info ul {
+    color: #ddd;
+    line-height: 2.2;
+    padding-left: 20px;
+    margin: 20px 0;
+}
+
+.ebook-info li::marker {
+    color: #35B947;
+}
+
+.ebook-price {
+    display: flex;
+    flex-direction: column;
+    margin: 25px 0;
+    gap: 5px;
+}
+
+.ebook-price span,
+.ebook-price small {
+    color: #aaa;
+}
+
+.ebook-price strong {
+    color: #FFD600;
+    font-size: 35px;
+}
+
+.ebook-bonus {
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* CHAMADA FINAL */
+
+.loja-final {
+    padding: 90px 20px;
+    background: #080808;
+    text-align: center;
+}
+
+.loja-final h2 {
+    color: #fff;
+    font-size: clamp(30px, 4vw, 45px);
+    margin-bottom: 20px;
+}
+
+.loja-final p {
+    max-width: 650px;
+    color: #aaa;
+    line-height: 1.8;
+    margin: 0 auto 30px;
+}
+
+/* RODAPÉ */
+
+.loja-footer {
+    background: #050505;
+    border-top: 1px solid #292929;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.loja-footer img {
+    width: 160px;
+    max-height: 90px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.loja-footer p,
+.loja-footer span {
+    display: block;
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 12px;
+}

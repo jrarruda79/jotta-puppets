@@ -634,6 +634,84 @@ p {
     background: var(--white);
 }
 
+
+/* =========================================
+   DEPOIMENTOS - JOTTA PUPPETS
+========================================= */
+
+.testimonials-section {
+    background: #080808;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.testimonial-card {
+    position: relative;
+    background: #151515;
+    color: var(--white);
+    border: 1px solid #292929;
+    border-radius: 12px;
+    padding: 35px;
+    transition: .3s;
+}
+
+.testimonial-card:hover {
+    border-color: var(--green);
+    transform: translateY(-5px);
+}
+
+.testimonial-stars {
+    color: var(--yellow);
+    font-size: 22px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.testimonial-card p {
+    color: #D0D0D0;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.testimonial-card h3 {
+    color: var(--green-light);
+    font-size: 15px;
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #333;
+}
+
+@media (max-width: 768px) {
+
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .testimonial-card {
+        padding: 25px;
+    }
+
+}
+
+
+/* FOTOGRAFIAS DOS CLIENTES */
+
+.testimonial-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 4px solid var(--green);
+    display: block;
+    margin: 0 auto 22px;
+}
+
+
 /* =========================================
    RODAPÉ
 ========================================= */

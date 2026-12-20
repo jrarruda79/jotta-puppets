@@ -69,12 +69,35 @@ const puppets = [
 // DEPOIMENTOS
 // =========================================
 
+
 const testimonials = [
 
-    // Adicionaremos aqui os depoimentos reais
-    // dos clientes da Jotta Puppets.
+    {
+        name: "Thiago Bicalho - MG",
+        image: "assets/depoimentos/thiago-bicalho.png",
+        text: "Tivemos uma excelente experiência com a Jotta na confecção do fantoche. Desde o primeiro contato, a equipe demonstrou profissionalismo, atenção aos detalhes e sensibilidade artística. A confecção do fantoche é extraordinária, com acabamento impecável, ótima expressividade e alta qualidade. É visível o cuidado e o talento envolvidos em cada etapa do trabalho."
+    },
+
+    {
+        name: "Rabisco | Mágico | Palhaço",
+        image: "assets/depoimentos/palhaco-rabisco.png",
+        text: "Opa tamo junto!!! Vocês trabalham de forma super profissional, são realistas no prazo, a qualidade é indiscutível, então merecem nossa amizade e respeito!!! Parabéns pelo excelente trabalho e desejo muito sucesso!!!"
+    },
+
+    {
+        name: "Celso Baldez - Maranhão",
+        image: "assets/depoimentos/celso-baldes.png",
+        text: "Meu amigo Jotta Puppets, só queria dizer que seu projeto em que participei foi incrível. Realizei meu sonho de fazer, e ser um bonequeiro. Como aquele curso fortaleceu ainda mais os sonhos de criar meu próprio fantoche e lucrar com uma renda extra... Obrigado que Deus te abençoe sempre."
+    },
+
+    {
+        name: "Jhonnham Matos - RS",
+        image: "assets/depoimentos/jhonntham-matos.png",
+        text: "O método desenvolvido pelo Mestre Junior Arruda excelente é de fácil compreensão e aprendizado. Vale muito a pena, pois com ele pude fazer meus próprios bonecos para trabalhar na igreja onde congrego e também em projetos sociais nas escolas da minha cidade. Posso dizer que você não vai se arrepender de adquirir esse material!"
+    }
 
 ];
+
 
 
 // =========================================
@@ -131,6 +154,7 @@ function renderPuppets() {
 // EXIBIR DEPOIMENTOS
 // =========================================
 
+
 function renderTestimonials() {
 
     const grid = document.getElementById("testimonialsGrid");
@@ -151,6 +175,13 @@ function renderTestimonials() {
 
         <article class="testimonial-card">
 
+            <img
+                src="${item.image}"
+                alt="Foto de ${item.name}"
+                class="testimonial-avatar"
+                loading="lazy"
+            >
+
             <div class="testimonial-stars">
                 ★★★★★
             </div>
@@ -164,6 +195,7 @@ function renderTestimonials() {
     `).join("");
 
 }
+
 
 
 // =========================================

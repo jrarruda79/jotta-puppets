@@ -1746,3 +1746,117 @@ p {
 .faq-item summary:hover {
     color: var(--green-light);
 }
+
+
+/* ================================
+   RODAPÉ JOTTA PUPPETS
+================================ */
+
+.loja-footer {
+    background: #050505;
+    border-top: 1px solid #222;
+    padding: 55px 7% 0;
+    color: #aaa;
+}
+
+.loja-footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 45px;
+}
+
+.loja-footer-brand img {
+    width: 190px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 18px;
+}
+
+.loja-footer-brand p {
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 280px;
+    color: #999;
+}
+
+.loja-footer-links,
+.loja-footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.loja-footer h3 {
+    color: #FFD600;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.loja-footer a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.loja-footer a:hover {
+    color: #FFD600;
+}
+
+.loja-footer-bottom {
+    border-top: 1px solid #222;
+    padding: 20px 0;
+    text-align: center;
+}
+
+.loja-footer-bottom p {
+    color: #777;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .loja-footer {
+        padding: 40px 25px 0;
+    }
+
+    .loja-footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 25px;
+    }
+
+    .loja-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .loja-footer-brand img {
+        width: 165px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .loja-footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .loja-footer-brand {
+        grid-column: auto;
+    }
+
+    .loja-footer-bottom {
+        text-align: left;
+    }
+
+}

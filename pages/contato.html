@@ -253,42 +253,63 @@
 
     </main>
 
-    <!-- RODAPÉ -->
-    <footer class="footer">
+    
+<!-- RODAPÉ -->
+<footer class="loja-footer">
 
-        <div class="container footer-content">
+    <div class="loja-footer-content">
 
-            <div class="footer-brand">
+        <div class="loja-footer-brand">
+            <img src="../assets/logo/logo.png"
+                 alt="Jotta Puppets">
 
-                <h3>JOTTA <span>PUPPETS</span></h3>
-
-                <p>
-                    Personagens que ganham vida.
-                    Histórias que ficam para sempre.
-                </p>
-
-            </div>
-
-            <div class="footer-links">
-
-                <a href="sobre.html">O Ateliê</a>
-                <a href="loja.html">Loja Digital</a>
-                <a href="contato.html">Contato</a>
-
-            </div>
-
-            <div class="footer-copy">
-
-                <p>
-                    © <span id="currentYear"></span>
-                    Jotta Puppets. Todos os direitos reservados.
-                </p>
-
-            </div>
-
+            <p>
+                Personagens feitos à mão,
+                histórias feitas para viver.
+            </p>
         </div>
 
-    </footer>
+        <div class="loja-footer-links">
+            <h3>INFORMAÇÕES</h3>
+
+            <a href="../index.html">Início</a>
+
+            <a href="loja.html">Nossa loja</a>
+
+            <a href="catalogo.html">Catálogo</a>
+
+            <a href="politica-de-privacidade.html">
+                Política de Privacidade
+            </a>
+        </div>
+
+        <div class="loja-footer-contact">
+            <h3>FALE CONOSCO</h3>
+
+            <a href="https://www.instagram.com/jottapuppets/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Instagram
+            </a>
+
+            <a href="contato.html">
+                Entre em contato
+            </a>
+        </div>
+
+    </div>
+
+    <div class="loja-footer-bottom">
+
+        <p>
+            © <span id="currentYear"></span>
+            Jotta Puppets. Todos os direitos reservados.
+        </p>
+
+    </div>
+
+</footer>
+
 
     <script src="../js/app.js"></script>
 
@@ -327,6 +348,11 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+</script>
+
+<script>
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
 </script>
 
 </body>

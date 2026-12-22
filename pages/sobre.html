@@ -233,8 +233,7 @@
 <body class="sobre-page">
 
     <!-- CABEÇALHO -->
-
-    <header class="loja-header">
+<header class="loja-header">
 
     <a href="../index.html">
         <img src="../assets/logo/logo.png"
@@ -242,7 +241,17 @@
              class="loja-logo">
     </a>
 
+    <button class="loja-menu-toggle"
+            type="button"
+            aria-label="Abrir menu"
+            aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
     <nav class="loja-nav">
+
         <a href="../index.html">Início</a>
 
         <a href="https://www.instagram.com/jottapuppets/"
@@ -250,17 +259,15 @@
            rel="noopener noreferrer">Instagram</a>
 
         <a href="loja.html">Loja</a>
-
         <a href="catalogo.html">Catálogo</a>
-
-        <a href="sobre.html">O Ateliê</a>        
-
+        <a href="sobre.html">O Ateliê</a>
         <a href="contato.html">Contato</a>
-    </nav>
 
-    <a href="contato.html#atendimento" class="loja-header-btn">
-    Faça sua encomenda
-</a>
+        <a href="contato.html#atendimento" class="loja-header-btn">
+         Faça sua encomenda
+        </a>
+
+    </nav>
 
 </header>
 
@@ -595,6 +602,43 @@
         document.getElementById("currentYear").textContent =
             new Date().getFullYear();
     </script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const toggle = document.querySelector(".loja-menu-toggle");
+    const nav = document.querySelector(".loja-nav");
+
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener("click", function () {
+
+        const aberto = nav.classList.toggle("active");
+
+        toggle.setAttribute("aria-expanded", aberto);
+        toggle.setAttribute(
+            "aria-label",
+            aberto ? "Fechar menu" : "Abrir menu"
+        );
+
+    });
+
+    nav.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            nav.classList.remove("active");
+
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.setAttribute("aria-label", "Abrir menu");
+
+        });
+
+    });
+
+});
+</script>
 
 </body>
 </html>

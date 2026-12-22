@@ -1,0 +1,578 @@
+
+/* =========================================
+   JOTTA PUPPETS
+   LANDING PAGE - CRIE SEU FANTOCHE
+========================================= */
+
+:root {
+    --lp-black: #050505;
+    --lp-black-soft: #101010;
+    --lp-green: #168B24;
+    --lp-green-dark: #08651A;
+    --lp-green-light: #35B947;
+    --lp-yellow: #FFD600;
+    --lp-white: #FFFFFF;
+    --lp-gray: #B8B8B8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--lp-white);
+    background: var(--lp-black);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+.lead-container {
+    width: min(1160px, 90%);
+    margin: 0 auto;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.lead-hero {
+    min-height: 100vh;
+    padding: 25px 0 85px;
+
+    background:
+        radial-gradient(
+            circle at 80% 30%,
+            rgba(22,139,36,.18),
+            transparent 35%
+        ),
+        linear-gradient(135deg, #050505, #111);
+
+}
+
+.lead-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 75px;
+    margin-bottom: 65px;
+}
+
+.lead-logo {
+    width: 175px;
+    max-height: 75px;
+    object-fit: contain;
+}
+
+.free-tag {
+    background: var(--lp-yellow);
+    color: var(--lp-black);
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.lead-content {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 65px;
+}
+
+/* =========================================
+   TEXTO PRINCIPAL
+========================================= */
+
+.lead-eyebrow {
+    display: inline-block;
+    color: var(--lp-yellow);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.lead-copy h1 {
+    font-size: clamp(45px, 6vw, 76px);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.lead-copy h1 span {
+    display: block;
+    color: var(--lp-yellow);
+}
+
+.lead-copy h2 {
+    font-size: clamp(19px, 2vw, 25px);
+    line-height: 1.4;
+    max-width: 570px;
+    margin-bottom: 20px;
+}
+
+.lead-copy > p {
+    color: #BBBBBB;
+    font-size: 15px;
+    max-width: 540px;
+    margin-bottom: 28px;
+}
+
+.lead-benefits {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.lead-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.lead-benefits li span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    background: var(--lp-green);
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.lead-highlight {
+    margin-top: 35px;
+    padding: 18px 20px;
+    border-left: 4px solid var(--lp-yellow);
+    background: rgba(255,255,255,.05);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.lead-highlight strong {
+    color: var(--lp-yellow);
+    font-size: 15px;
+}
+
+.lead-highlight span {
+    color: #BBBBBB;
+    font-size: 13px;
+}
+
+/* =========================================
+   FORMULÁRIO
+========================================= */
+
+.lead-form-card {
+    background: var(--lp-white);
+    color: var(--lp-black);
+    padding: 38px;
+    border-radius: 18px;
+    box-shadow: 0 25px 70px rgba(0,0,0,.35);
+}
+
+.form-heading {
+    text-align: center;
+    margin-bottom: 27px;
+}
+
+.form-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 15px;
+    background: #EAF5E9;
+    border-radius: 50%;
+    color: var(--lp-green);
+    font-size: 25px;
+}
+
+.form-heading h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.form-heading p {
+    color: #777;
+    font-size: 13px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 49px;
+    padding: 0 14px;
+    border: 1px solid #D9D9D9;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.form-group input:focus {
+    border-color: var(--lp-green);
+    box-shadow: 0 0 0 3px rgba(22,139,36,.1);
+}
+
+.consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 22px 0;
+    cursor: pointer;
+}
+
+.consent input {
+    margin-top: 4px;
+    accent-color: var(--lp-green);
+    flex-shrink: 0;
+}
+
+.consent span {
+    color: #666;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.lead-button {
+    width: 100%;
+    min-height: 55px;
+    padding: 12px 16px;
+    background: var(--lp-green);
+    color: var(--lp-white);
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.lead-button:hover {
+    background: var(--lp-green-dark);
+    transform: translateY(-2px);
+}
+
+.lead-button span {
+    margin-left: 8px;
+    font-size: 19px;
+}
+
+.form-security {
+    margin-top: 15px;
+    text-align: center;
+    color: #999;
+    font-size: 10px;
+}
+
+/* =========================================
+   ENTREGA
+========================================= */
+
+.lead-delivery {
+    padding: 90px 0;
+    background: #F7F9F6;
+    color: var(--lp-black);
+}
+
+.delivery-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+.delivery-heading .lead-eyebrow {
+    color: var(--lp-green);
+}
+
+.delivery-heading h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.delivery-heading p {
+    color: #666;
+    font-size: 15px;
+}
+
+.delivery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.delivery-card {
+    background: var(--lp-white);
+    padding: 35px 28px;
+    border-radius: 14px;
+    border: 1px solid #E8E8E8;
+    transition: .3s;
+}
+
+.delivery-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.07);
+}
+
+.delivery-number {
+    display: inline-block;
+    color: var(--lp-green);
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 18px;
+}
+
+.delivery-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.delivery-card p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* =========================================
+   PRÓXIMO DEGRAU
+========================================= */
+
+.lead-next {
+    padding: 95px 0;
+    text-align: center;
+    background:
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(22,139,36,.2),
+            transparent 50%
+        ),
+        #101010;
+}
+
+.lead-next .lead-eyebrow {
+    color: var(--lp-yellow);
+}
+
+.lead-next h2 {
+    max-width: 750px;
+    margin: 0 auto 20px;
+    font-size: clamp(30px, 4vw, 45px);
+    line-height: 1.15;
+}
+
+.lead-next p {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    color: #BBBBBB;
+    font-size: 15px;
+}
+
+.next-button {
+    display: inline-block;
+    background: var(--lp-yellow);
+    color: var(--lp-black);
+    padding: 16px 28px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 900;
+    transition: .3s;
+}
+
+.next-button:hover {
+    background: var(--lp-white);
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.lead-footer {
+    padding: 35px 0;
+    text-align: center;
+    background: var(--lp-black);
+}
+
+.footer-logo {
+    width: 145px;
+    max-height: 65px;
+    object-fit: contain;
+    margin: 0 auto 12px;
+}
+
+.lead-footer p {
+    color: #BBBBBB;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.lead-footer span {
+    color: #777;
+    font-size: 11px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .lead-content {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        max-width: 680px;
+        margin: 0 auto;
+    }
+
+    .lead-copy {
+        text-align: center;
+    }
+
+    .lead-copy h2,
+    .lead-copy > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .lead-benefits {
+        display: inline-flex;
+        text-align: left;
+    }
+
+    .lead-highlight {
+        text-align: left;
+    }
+
+    .delivery-grid {
+        grid-template-columns: 1fr;
+        max-width: 550px;
+        margin: 0 auto;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .lead-hero {
+        padding: 15px 0 55px;
+    }
+
+    .lead-header {
+        margin-bottom: 45px;
+        min-height: 65px;
+    }
+
+    .lead-logo {
+        width: 135px;
+    }
+
+    .free-tag {
+        padding: 7px 11px;
+        font-size: 9px;
+    }
+
+    .lead-copy h1 {
+        font-size: 48px;
+        letter-spacing: -2px;
+    }
+
+    .lead-copy h2 {
+        font-size: 20px;
+    }
+
+    .lead-copy > p {
+        font-size: 14px;
+    }
+
+    .lead-benefits li {
+        font-size: 12px;
+    }
+
+    .lead-form-card {
+        padding: 25px 20px;
+    }
+
+    .form-heading h2 {
+        font-size: 21px;
+    }
+
+    .lead-delivery,
+    .lead-next {
+        padding: 65px 0;
+    }
+
+    .delivery-heading h2,
+    .lead-next h2 {
+        font-size: 31px;
+    }
+
+    .delivery-card {
+        padding: 27px 23px;
+    }
+
+}
+/* IMAGEM DO FANTOCHE */
+
+.lead-puppet-image {
+    width: 100%;
+    max-width: 390px;
+    margin: 15px 0 25px;
+}
+
+.lead-puppet-image img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    object-position: left center;
+    filter: drop-shadow(0 12px 20px rgba(0,0,0,.25));
+}
+
+@media (max-width: 900px) {
+
+    .lead-puppet-image {
+        margin: 20px auto;
+    }
+
+    .lead-puppet-image img {
+        object-position: center;
+    }
+
+}

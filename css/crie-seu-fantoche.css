@@ -576,3 +576,11 @@ input {
     }
 
 }
+
+.free-tag {
+    text-decoration: none;
+    cursor: pointer;
+}
+html {
+    scroll-behavior: smooth;
+}

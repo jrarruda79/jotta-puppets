@@ -944,13 +944,13 @@ p {
 
 .loja-nav a:hover,
 .loja-nav a.active {
-    color: #FFD600;
+    color: #0c7932;
 }
 
 .loja-header-btn,
 .loja-main-btn {
     display: inline-block;
-    background: #FFD600;
+    background: #ec9f10;
     color: #111;
     padding: 16px 25px;
     border-radius: 7px;
@@ -1441,6 +1441,11 @@ p {
     .contact-card {
         padding: 25px 20px;
     }
+}
+
+/* BOTÃO MENU MOBILE */
+.loja-menu-toggle {
+    display: none;
 }
 
 /* BOTÃO WHATSAPP - CONTATO */

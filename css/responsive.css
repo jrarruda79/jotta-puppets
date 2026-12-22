@@ -346,31 +346,83 @@
 
 }
 
+
 @media (max-width: 768px) {
 
     .loja-header {
-        flex-direction: column;
-        padding: 20px;
-        gap: 20px;
+        position: relative;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 15px 20px;
+        gap: 0;
     }
 
     .loja-logo {
-        width: 170px;
+        width: 145px;
     }
 
-    .loja-nav {
-        flex-wrap: wrap;
+    /* BOTÃO HAMBÚRGUER */
+
+    .loja-menu-toggle {
+        display: flex;
+        flex-direction: column;
         justify-content: center;
-        gap: 18px;
+        align-items: center;
+        gap: 6px;
+        width: 44px;
+        height: 44px;
+        padding: 9px;
+        background: transparent;
+        border: 1px solid #333;
+        border-radius: 7px;
+        cursor: pointer;
+    }
+
+    .loja-menu-toggle span {
+        display: block;
+        width: 23px;
+        height: 2px;
+        background: #FFD600;
+        border-radius: 3px;
+        transition: 0.3s;
+    }
+
+    /* MENU FECHADO */
+
+    .loja-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 25px 20px;
+        background: #080808;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        border-top: 1px solid #222;
+        border-bottom: 2px solid #168B24;
+        z-index: 999;
+    }
+
+    /* MENU ABERTO */
+
+    .loja-nav.active {
+        display: flex;
     }
 
     .loja-nav a {
-        font-size: 13px;
+        display: block;
+        width: 100%;
+        font-size: 15px;
     }
 
     .loja-header-btn {
         width: 100%;
         text-align: center;
+        margin-top: 5px;
     }
 
     .loja-hero {
@@ -405,22 +457,6 @@
 
     .loja-custom {
         padding: 70px 20px;
-    }
-
-}
-
-@media (max-width: 400px) {
-
-    .loja-nav {
-        gap: 13px;
-    }
-
-    .loja-nav a {
-        font-size: 12px;
-    }
-
-    .loja-product-card img {
-        height: 320px;
     }
 
 }
